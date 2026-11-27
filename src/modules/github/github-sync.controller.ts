@@ -1,5 +1,6 @@
 import {
   Controller,
+  ForbiddenException,
   Get,
   HttpCode,
   HttpStatus,
@@ -61,6 +62,21 @@ export class GithubSyncController {
       },
       "automatic",
     );
+  }
+
+  @Post("me/activities/recalculate")
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @ApiOperation({
+    summary: "Recalculate my activities",
+  })
+  async recalculateMyActivities(@Session() session: UserSession) {
+    if (process.env.NODE_ENV === "production") {
+      throw new ForbiddenException(
+        "Activity recalculation is only available in development",
+      );
+    }
+
+    await this.userDailyActivitiesService.recalculate(session.user.id);
   }
 
   @Post("pull-requests/:repositoryId")

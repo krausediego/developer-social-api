@@ -265,6 +265,22 @@ export class GithubReviewsService {
       result.requestsMade++;
 
       if (!response.ok) {
+        const body = await response.text();
+
+        this.logger.error(
+          {
+            status: response.status,
+            endpoint: url.pathname,
+            message: body.slice(0, 1000),
+            resource: response.headers.get("x-ratelimit-resource"),
+            limit: response.headers.get("x-ratelimit-limit"),
+            remaining: response.headers.get("x-ratelimit-remaining"),
+            reset: response.headers.get("x-ratelimit-reset"),
+            retryAfter: response.headers.get("retry-after"),
+          },
+          "GitHub API request rejected",
+        );
+
         this.handleGithubError(response);
       }
 
