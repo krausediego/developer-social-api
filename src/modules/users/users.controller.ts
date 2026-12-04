@@ -24,6 +24,7 @@ export class UsersController {
   @Get("me")
   @ApiOperation({
     summary: "Get authenticated user profile",
+    operationId: "getCurrentUser",
   })
   @ApiOkResponse({
     type: UserResponseDto,

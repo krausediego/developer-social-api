@@ -17,7 +17,7 @@ async function bootstrap() {
 
   app.enableShutdownHooks();
   app.enableCors({
-    origin: ["http://localhost:3001"],
+    origin: [process.env.FRONTEND_BASE_URL!],
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
     credentials: true,

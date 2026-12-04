@@ -17,3 +17,9 @@ When a task depends on how the app behaves in production - an error users hit, a
 
 No previous sessions found.
 </claude-mem-context>
+## Dependency and script workflow
+
+- When adding, removing, or changing a dependency, run `pnpm install` from this package directory and keep the lockfile in sync.
+- When adding or changing a script, run it from this package directory before finishing. Resolve failures where possible; if a required service or configuration is unavailable, report the exact blocker and leave the command ready to rerun.
+- If the installed Node.js version is incompatible with a project command, run `nvm use --lts` in that package context and retry the command.
+- Run each command from the package that owns its `package.json`; the frontend and backend have separate package directories and lockfiles.
